@@ -2,6 +2,8 @@
 
 use super::Day;
 
+mod day01;
 
 pub const DAYS: &[Day] = &[
+    Day { number: 1, part1: day01::part1, part2: day01::part2 },
 ];
