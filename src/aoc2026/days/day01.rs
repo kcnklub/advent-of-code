@@ -1,13 +1,54 @@
-use crate::aoc2026::utils;
+use std::collections::HashMap;
 
 pub fn part1(input: &str) -> String {
-    let input_file = utils::read_input(input);
+    let mut table = HashMap::new();
+    input
+        .split('\n')
+        .into_iter()
+        .filter(|i| !i.is_empty())
+        .map(|i| i.parse::<i32>().unwrap())
+        .for_each(|i| {
+            let entry = table.entry(i).or_insert(0);
+            *entry += 1;
+        });
+
+    let mut entries: Vec<_> = table.iter().collect();
+
+    entries.sort_by_key(|entry| entry.1);
+    entries.reverse();
+
+    let a = entries.get(0).unwrap().0;
+    let b = entries.get(1).unwrap().0;
+    let c = entries.get(2).unwrap().0;
+
+    println!("{:?}", a * b * c);
 
     "Still working on it".to_string()
 }
 
-pub fn part2(_input: &str) -> String {
-    "unsolved".to_string()
+pub fn part2(input: &str) -> String {
+    let mut table = HashMap::new();
+    input
+        .split('\n')
+        .into_iter()
+        .filter(|i| !i.is_empty())
+        .map(|i| i.parse::<i32>().unwrap())
+        .for_each(|i| {
+            let entry = table.entry(i).or_insert(0);
+            *entry += 1;
+        });
+
+    let mut entries: Vec<_> = table.iter().collect();
+
+    entries.sort_by_key(|entry| entry.1);
+
+    let a = entries.get(0).unwrap().0;
+    let b = entries.get(1).unwrap().0;
+    let c = entries.get(2).unwrap().0;
+
+    println!("{:?}", a * b * c);
+
+    "Still working on it".to_string()
 }
 
 #[cfg(test)]
