@@ -15,6 +15,8 @@ pub fn part1(input: &str) -> String {
     let mut entries: Vec<_> = table.iter().collect();
 
     entries.sort_by_key(|entry| entry.1);
+
+    // make sure to reverse so that you have the order descending
     entries.reverse();
 
     let a = entries.get(0).unwrap().0;
