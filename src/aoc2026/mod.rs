@@ -1,8 +1,10 @@
 use std::fs;
 
 pub mod days;
+pub mod utils;
 
 pub use days::DAYS;
+pub use utils::*;
 
 pub type Solver = fn(&str) -> String;
 
