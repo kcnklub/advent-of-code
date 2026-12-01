@@ -1,4 +1,4 @@
-use std::{error::Error, str::FromStr};
+#![allow(dead_code, deprecated, unused)]
 
 mod day1;
 mod day1_2;
