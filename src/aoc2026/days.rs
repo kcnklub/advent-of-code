@@ -3,7 +3,9 @@
 use super::Day;
 
 mod day01;
+mod day02;
 
 pub const DAYS: &[Day] = &[
     Day { number: 1, part1: day01::part1, part2: day01::part2 },
+    Day { number: 2, part1: day02::part1, part2: day02::part2 },
 ];
